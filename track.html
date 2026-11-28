@@ -1,0 +1,161 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#ff6a00">
+<title>متابعة جهازك — دقّة</title>
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;900&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box}
+body{margin:0;font-family:Cairo,Tahoma,sans-serif;color:#1f2937;min-height:100vh;
+ background:radial-gradient(circle at 20% 0%,#ffe3c8 0,transparent 45%),radial-gradient(circle at 100% 100%,#dbe7ff 0,transparent 45%),#f4f6fa}
+.wrap{max-width:480px;margin:0 auto;padding:16px 14px 30px}
+.head{display:flex;align-items:center;gap:12px;margin:6px 0 16px}
+.mark{width:48px;height:48px;border-radius:14px;background:linear-gradient(135deg,#ff8a00,#ff5200);color:#fff;font-weight:900;font-size:32px;display:grid;place-items:center;box-shadow:0 8px 18px rgba(255,90,0,.35);flex:none}
+.mark span{transform:translateY(-6%)}
+.shop{font-weight:900;font-size:19px;line-height:1.2}
+.sub{font-size:12px;color:#6b7280}
+.card{background:#fff;border-radius:22px;padding:18px;box-shadow:0 1px 3px rgba(0,0,0,.06),0 12px 30px rgba(0,0,0,.06);margin-bottom:14px}
+.status{text-align:center;padding:26px 18px}
+.ic{width:92px;height:92px;border-radius:24px;margin:0 auto 14px;display:grid;place-items:center;box-shadow:0 12px 26px rgba(0,0,0,.18),inset 0 1px 0 rgba(255,255,255,.35)}
+.ic svg{width:50px;height:50px;stroke:#fff;fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.ic.pulse{animation:pulse 2s ease-in-out infinite}
+@keyframes pulse{0%,100%{transform:scale(1)}50%{transform:scale(1.06)}}
+.st{font-size:24px;font-weight:900;margin:0 0 6px}
+.msg{font-size:16px;color:#374151;font-weight:600}
+.bal{margin-top:14px;background:#fff7ed;border:1px solid #fed7aa;border-radius:16px;padding:12px}
+.bal .l{font-size:13px;color:#9a3412;font-weight:700}
+.bal .v{font-size:30px;font-weight:900;color:#ea580c;direction:ltr}
+.steps{display:flex;justify-content:space-between;position:relative;margin:4px 6px 2px}
+.steps::before{content:'';position:absolute;top:15px;right:15px;left:15px;height:4px;background:#e5e7eb;border-radius:4px}
+.steps .bar{position:absolute;top:15px;right:15px;height:4px;background:linear-gradient(90deg,#22c55e,#16a34a);border-radius:4px;transition:width .6s}
+.sp{position:relative;z-index:1;display:flex;flex-direction:column;align-items:center;gap:5px;width:25%}
+.dot{width:34px;height:34px;border-radius:50%;background:#e5e7eb;color:#fff;display:grid;place-items:center;font-weight:900;font-size:15px;border:3px solid #fff}
+.sp.on .dot{background:linear-gradient(135deg,#4ade80,#16a34a)}
+.sp.cur .dot{background:linear-gradient(135deg,#ff8a00,#ff5200);box-shadow:0 0 0 5px rgba(255,122,0,.18)}
+.sp b{font-size:12px;text-align:center}
+.row{display:flex;justify-content:space-between;gap:10px;padding:9px 0;border-bottom:1px dashed #eef0f4;font-size:15px}
+.row:last-child{border:0}
+.row span{color:#6b7280}
+.btns{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.btn{display:flex;align-items:center;justify-content:center;gap:8px;border:0;border-radius:14px;padding:13px;font-family:inherit;font-weight:800;font-size:15px;color:#fff;text-decoration:none;cursor:pointer}
+.call{background:linear-gradient(135deg,#60a5fa,#2563eb)}.wa{background:linear-gradient(135deg,#4ade80,#16a34a)}
+.ref{background:#fff;color:#374151;border:1px solid #e5e7eb;grid-column:1/-1}
+.clock{display:flex;flex-direction:column;align-items:center;gap:6px;padding:20px 14px}
+.ring{position:relative;width:190px;height:190px}
+.ring svg{width:190px;height:190px;transform:rotate(-90deg)}
+.ring .bg{fill:none;stroke:#eef0f4;stroke-width:14}
+.ring .fg{fill:none;stroke:url(#cg);stroke-width:14;stroke-linecap:round;transition:stroke-dashoffset 1s linear}
+.ring .in{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center}
+.ring .tt{font-size:12px;color:#6b7280;font-weight:700}
+.ring .big{font-size:30px;font-weight:900;direction:ltr;letter-spacing:1px;color:#111827;line-height:1.2}
+.ring .sm{font-size:13px;color:#ea580c;font-weight:800}
+.clock .due{font-size:15px;color:#374151}
+.clock .due b{color:#111827}
+.ring.late .big{color:#dc2626}
+.upd{text-align:center;font-size:12px;color:#9ca3af;margin-top:8px}
+.foot{text-align:center;font-size:12px;color:#9ca3af;margin-top:18px}
+.foot .m{display:inline-grid;width:22px;height:22px;font-size:15px;border-radius:7px;vertical-align:middle;margin-left:4px;background:#fff;color:#ff5200;place-items:center;font-weight:900;box-shadow:0 2px 6px rgba(0,0,0,.12)}
+.load{text-align:center;padding:50px 10px;color:#6b7280}
+.spin{width:44px;height:44px;border-radius:50%;border:4px solid #fde3cc;border-top-color:#ff6a00;margin:0 auto 14px;animation:r 1s linear infinite}
+@keyframes r{to{transform:rotate(360deg)}}
+</style>
+</head>
+<body>
+<div class="wrap">
+ <div class="head"><div class="mark"><span>د</span></div><div><div class="shop" id="shop">متابعة جهازك</div><div class="sub" id="sub">صيانة الموبايل</div></div></div>
+ <div id="app"><div class="card load"><div class="spin"></div>جارٍ تحميل حالة جهازك…</div></div>
+ <div class="foot"><span class="m">د</span> دقّة — من BYTE للحلول البرمجية</div>
+</div>
+<script>
+'use strict';
+const P=new URLSearchParams(location.search);
+const DEP=(P.get('d')||'').replace(/[^\w-]/g,''),TOK=(P.get('t')||'').toUpperCase().replace(/[^A-Z0-9]/g,'');
+const API=DEP?`https://script.google.com/macros/s/${DEP}/exec`:'';
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const fmt=n=>Math.round(+n||0).toLocaleString('en-US');
+function fmtD(d){if(!d)return'';const x=String(d).slice(0,10).split('-');if(x.length<3)return d;return x[2]+'‏/'+x[1]+'‏/'+x[0]+(String(d).length>10?' '+String(d).slice(11):'')}
+const IC={
+ check:'<circle cx="11" cy="11" r="7"/><path d="M21 21l-4.3-4.3"/>',
+ fix:'<path d="M14.7 6.3a4 4 0 00-5.4 5.4L3 18l3 3 6.3-6.3a4 4 0 005.4-5.4l-2.5 2.5-2.4-.6-.6-2.4z"/>',
+ ready:'<path d="M20 6L9 17l-5-5"/>',
+ reject:'<path d="M18 6L6 18M6 6l12 12"/>',
+ done:'<path d="M3 12l3 3 6-6"/><path d="M9 15l2 2 9-9"/>',
+ err:'<circle cx="12" cy="12" r="9"/><path d="M12 8v5M12 16v.5"/>'
+};
+const LOOK={
+ recv:['check','#6fb1ff','#1d4ed8',1],check:['check','#6fb1ff','#1d4ed8',1],approve:['check','#fde047','#ca8a04',1],
+ part:['fix','#c4a5ff','#6d28d9',2],fix:['fix','#c4a5ff','#6d28d9',2],
+ ready:['ready','#5ee787','#15803d',4],reject:['reject','#ff8a8a','#dc2626',4],done:['done','#5eead4','#0f766e',5]};
+const TITLE={recv:'قيد الفحص',check:'قيد الفحص',approve:'قيد الفحص',part:'قيد التصليح',fix:'قيد التصليح',ready:'تم التصليح',reject:'لا يوجد تصليح للجهاز',done:'تم التسليم'};
+function jsonp(url,ms){return new Promise((res,rej)=>{const cb='__dq'+Date.now();const s=document.createElement('script');let done=false;
+ const t=setTimeout(()=>{if(!done){done=true;cleanup();rej(new Error('timeout'))}},ms||15000);
+ function cleanup(){delete window[cb];s.remove();clearTimeout(t)}
+ window[cb]=d=>{if(done)return;done=true;cleanup();res(d)};s.onerror=()=>{if(!done){done=true;cleanup();rej(new Error('net'))}};
+ s.src=url+(url.includes('?')?'&':'?')+'callback='+cb;document.body.appendChild(s)})}
+async function load(){
+ if(!API||!TOK)return show(null,'الرابط غير مكتمل. امسح رمز QR الموجود على وصل الاستلام مرة أخرى.');
+ try{let r;try{r=await jsonp(API+'?t='+TOK)}catch(e){r=await (await fetch(API+'?t='+TOK)).json()}
+  if(!r||!r.ok)return show(null,'لم نجد جهازاً بهذا الرمز. إذا استلمت الوصل للتو، انتظر دقيقة ثم حدّث الصفحة.');show(r.data)}
+ catch(e){show(null,'تعذّر الاتصال. تأكد من الإنترنت ثم اضغط «تحديث».')}
+}
+function show(d,err){
+ const app=document.getElementById('app');
+ if(!d){app.innerHTML=`<div class="card status"><div class="ic" style="background:linear-gradient(160deg,#b8c0cc,#475569)"><svg viewBox="0 0 24 24">${IC.err}</svg></div><div class="msg">${esc(err)}</div></div><div class="btns"><button class="btn ref" onclick="location.reload()">↻ تحديث</button></div>`;return}
+ if(d.shop){document.getElementById('shop').textContent=d.shop;document.title='متابعة جهازك — '+d.shop}
+ document.getElementById('sub').textContent=d.addr||'صيانة الموبايل';
+ const L=LOOK[d.st]||LOOK.check,step=L[3];
+ let msg='';
+ if(d.st==='ready')msg='يرجى المراجعة لاستلام الموبايل';
+ else if(d.st==='reject')msg='يرجى المراجعة لاستلام الموبايل';
+ else if(d.st==='approve')msg='تم فحص جهازك، ونحن بانتظار موافقتك على كلفة التصليح';
+ else if(d.st==='part')msg='جهازك قيد التصليح، ونحن بانتظار وصول القطعة';
+ else if(d.st==='done')msg='شكراً لثقتكم بنا';
+ else if(d.st==='fix')msg='يعمل الفنّي على تصليح جهازك الآن';
+ else msg='يقوم الفنّي بفحص جهازك';
+ const balHtml=(d.st==='ready'||d.st==='reject')?`<div class="bal"><div class="l">حسابك الحالي</div><div class="v">${fmt(d.bal)} <small style="font-size:15px">دينار</small></div></div>`
+  :d.st==='approve'&&d.approve?`<div class="bal"><div class="l">كلفة التصليح</div><div class="v">${fmt(d.approve)} <small style="font-size:15px">دينار</small></div></div>`:'';
+ const names=['الاستلام','الفحص','التصليح',d.st==='reject'?'للاستلام':'جاهز'];
+ const pct=[0,0,33.3,66.6,100,100][step]||0;
+ const waNum=String(d.phone||'').replace(/\D/g,'').replace(/^0/,'964');
+ app.innerHTML=`
+ <div class="card status"><div class="ic ${d.st==='done'?'':'pulse'}" style="background:linear-gradient(160deg,${L[1]},${L[2]})"><svg viewBox="0 0 24 24">${IC[L[0]]}</svg></div>
+  <div class="st">${TITLE[d.st]||'قيد الفحص'}</div><div class="msg">${esc(msg)}</div>${balHtml}</div>
+ ${clockHtml(d)}
+ ${d.st!=='done'?`<div class="card"><div class="steps"><div class="bar" style="width:calc(${pct}% - ${pct?30*pct/100:0}px)"></div>${names.map((n,i)=>{const k=i+1;const cls=(d.st==='done'||k<step+1&&k<=step)?(k===step&&d.st!=='done'&&step<4&&k!==1?'cur':'on'):'';return `<div class="sp ${k<=step?(k===step?'cur':'on'):''}"><div class="dot">${k<step||(k===step&&d.st==='ready')?'✓':(k===step&&d.st==='reject')?'!':k}</div><b>${n}</b></div>`}).join('')}</div></div>`:''}
+ <div class="card">
+  <div class="row"><span>الجهاز</span><b>${esc(d.model)}${d.color?' · '+esc(d.color):''}</b></div>
+  <div class="row"><span>رقم الوصل</span><b>#${esc(d.no)}</b></div>
+  <div class="row"><span>تاريخ الاستلام</span><b>${fmtD(d.recv)}</b></div>
+  ${d.due&&!d.dueAt&&d.st!=='done'&&d.st!=='ready'&&d.st!=='reject'?`<div class="row"><span>الموعد المتوقع</span><b>${fmtD(d.due)}</b></div>`:''}
+  ${d.done?`<div class="row"><span>تاريخ التسليم</span><b>${fmtD(d.done)}</b></div>`:''}
+  ${d.wEnd?`<div class="row"><span>الضمان حتى</span><b>${fmtD(d.wEnd)}</b></div>`:''}
+ </div>
+ <div class="btns">${d.phone?`<a class="btn call" href="tel:${esc(d.phone)}">📞 اتصال بالمحل</a><a class="btn wa" href="https://wa.me/${waNum}?text=${encodeURIComponent('مرحباً، أستفسر عن جهازي '+(d.model||'')+' — وصل رقم '+d.no)}">💬 واتساب</a>`:''}<button class="btn ref" onclick="refresh(this)">↻ تحديث الحالة</button></div>
+ <div class="upd">آخر تحديث: ${fmtD(d.upd)}</div>`;
+ clearInterval(CK);if(document.getElementById('ring')){tick(d);CK=setInterval(()=>tick(d),1000)}
+}
+let CK=null;
+function pad(n){return String(n).padStart(2,'0')}
+function fmtDT(iso){const d=new Date(iso);if(isNaN(d))return fmtD(iso);let h=d.getHours();const ap=h<12?'صباحاً':'مساءً';h=h%12||12;return fmtD(d.getFullYear()+'-'+pad(d.getMonth()+1)+'-'+pad(d.getDate()))+' — '+h+':'+pad(d.getMinutes())+' '+ap}
+function clockHtml(d){
+ if(!d.dueAt||!['recv','check','approve','part','fix'].includes(d.st))return'';
+ return `<div class="card clock"><div class="ring" id="ring"><svg viewBox="0 0 200 200"><defs><linearGradient id="cg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#ff9a1f"/><stop offset="1" stop-color="#ff5200"/></linearGradient></defs><circle class="bg" cx="100" cy="100" r="86"/><circle class="fg" id="ringFg" cx="100" cy="100" r="86" stroke-dasharray="540.35" stroke-dashoffset="0"/></svg>
+ <div class="in"><div class="tt" id="ckT">الوقت المتبقي للإنجاز</div><div class="big" id="ckB">--:--:--</div><div class="sm" id="ckD"></div></div></div>
+ <div class="due">⏰ وقت التسليم المتوقع: <b>${fmtDT(d.dueAt)}</b></div>${d.dur?`<div class="sub">مدة الإنجاز: ${esc(d.dur)}</div>`:''}</div>`}
+function tick(d){
+ const end=new Date(d.dueAt).getTime(),start=new Date(d.start||d.recv).getTime(),now=Date.now(),left=end-now,C=540.35;
+ const fg=document.getElementById('ringFg');if(!fg)return;
+ const ring=document.getElementById('ring');
+ if(left<=0){ring.classList.add('late');fg.style.strokeDashoffset=C;document.getElementById('ckT').textContent='انتهى الوقت المتوقع';document.getElementById('ckB').textContent='00:00:00';document.getElementById('ckD').textContent='نعمل على إنهاء جهازك قريباً';return}
+ const tot=Math.max(1,end-start),frac=Math.min(1,left/tot);fg.style.strokeDashoffset=C*(1-frac);
+ let s=Math.floor(left/1000);const dd=Math.floor(s/86400);s%=86400;const hh=Math.floor(s/3600);s%=3600;const mm=Math.floor(s/60),ss=s%60;
+ document.getElementById('ckB').textContent=pad(hh)+':'+pad(mm)+':'+pad(ss);
+ document.getElementById('ckD').textContent=dd?(dd==1?'+ يوم واحد':dd==2?'+ يومان':'+ '+dd+(dd<=10?' أيام':' يوماً')):'';
+}
+function refresh(b){b.textContent='جارٍ التحديث…';load()}
+load();setInterval(load,120000);
+</script>
+</body>
+</html>
