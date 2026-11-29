@@ -64,14 +64,14 @@ body{margin:0;font-family:Cairo,Tahoma,sans-serif;color:#1f2937;min-height:100vh
 </head>
 <body>
 <div class="wrap">
- <div class="head"><div class="mark"><span>د</span></div><div><div class="shop" id="shop">متابعة جهازك</div><div class="sub" id="sub">صيانة الموبايل</div></div></div>
+ <div class="head"><div class="mark"><span>د</span></div><div><div class="shop" id="shop">مرحباً بك</div><div class="sub" id="sub">صيانة الموبايل</div></div></div>
  <div id="app"><div class="card load"><div class="spin"></div>جارٍ تحميل حالة جهازك…</div></div>
  <div class="foot"><span class="m">د</span> دقّة — من BYTE للحلول البرمجية</div>
 </div>
 <script>
 'use strict';
 const P=new URLSearchParams(location.search);
-const DEP=(P.get('d')||'').replace(/[^\w-]/g,''),TOK=(P.get('t')||'').toUpperCase().replace(/[^A-Z0-9]/g,'');
+const DEP=(P.get('d')||'').replace(/[^\w-]/g,''),TOK=(P.get('t')||(location.pathname.match(/\/t\/([A-Za-z0-9]+)/)||[])[1]||'').toUpperCase().replace(/[^A-Z0-9]/g,'');
 const API=DEP?`https://script.google.com/macros/s/${DEP}/exec`:'';
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const fmt=n=>Math.round(+n||0).toLocaleString('en-US');
@@ -95,6 +95,7 @@ function jsonp(url,ms){return new Promise((res,rej)=>{const cb='__dq'+Date.now()
  window[cb]=d=>{if(done)return;done=true;cleanup();res(d)};s.onerror=()=>{if(!done){done=true;cleanup();rej(new Error('net'))}};
  s.src=url+(url.includes('?')?'&':'?')+'callback='+cb;document.body.appendChild(s)})}
 async function load(){
+ if(!API&&TOK&&/^https?:$/.test(location.protocol)){try{const r=await (await fetch('/api/t/'+TOK,{cache:'no-store'})).json();if(!r||!r.ok)return show(null,'لم نجد جهازاً بهذا الرمز. إذا استلمت الوصل للتو، انتظر دقيقة ثم حدّث الصفحة.');return show(r.data)}catch(e){return show(null,'تعذّر الاتصال بالمحل. حاول بعد قليل ثم اضغط «تحديث».')}}
  if(!API||!TOK)return show(null,'الرابط غير مكتمل. امسح رمز QR الموجود على وصل الاستلام مرة أخرى.');
  try{let r;try{r=await jsonp(API+'?t='+TOK)}catch(e){r=await (await fetch(API+'?t='+TOK)).json()}
   if(!r||!r.ok)return show(null,'لم نجد جهازاً بهذا الرمز. إذا استلمت الوصل للتو، انتظر دقيقة ثم حدّث الصفحة.');show(r.data)}
@@ -103,8 +104,9 @@ async function load(){
 function show(d,err){
  const app=document.getElementById('app');
  if(!d){app.innerHTML=`<div class="card status"><div class="ic" style="background:linear-gradient(160deg,#b8c0cc,#475569)"><svg viewBox="0 0 24 24">${IC.err}</svg></div><div class="msg">${esc(err)}</div></div><div class="btns"><button class="btn ref" onclick="location.reload()">↻ تحديث</button></div>`;return}
- if(d.shop){document.getElementById('shop').textContent=d.shop;document.title='متابعة جهازك — '+d.shop}
- document.getElementById('sub').textContent=d.addr||'صيانة الموبايل';
+ if(d.shop)document.title='متابعة جهازك — '+d.shop;
+ document.getElementById('shop').textContent=d.name?'مرحباً بك، '+d.name:'مرحباً بك';
+ document.getElementById('sub').textContent=[d.shop,d.addr].filter(Boolean).join(' · ')||'صيانة الموبايل';
  const L=LOOK[d.st]||LOOK.check,step=L[3];
  let msg='';
  if(d.st==='ready')msg='يرجى المراجعة لاستلام الموبايل';
