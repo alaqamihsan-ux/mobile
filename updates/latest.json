@@ -1,6 +1,6 @@
 {
- "version": "1.0.1",
- "date": "2026-11-28",
- "notes": "تطبيق الزبون يعمل من حاسبة المحل عبر نفق Cloudflare على mobile.byteiraq.com",
- "file": "DiqqaMobile-Update-1.0.1.bcu"
+ "version": "1.0.3",
+ "date": "2026-11-29",
+ "notes": "الدخول إلى البرنامج من أي جهاز عبر mobile.byteiraq.com + صفحة زبون نموذجية",
+ "file": "DiqqaMobile-Update-1.0.3.bcu"
 }
