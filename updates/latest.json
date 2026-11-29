@@ -1,6 +1,6 @@
 {
- "version": "1.0.3",
+ "version": "1.0.4",
  "date": "2026-11-29",
- "notes": "الدخول إلى البرنامج من أي جهاز عبر mobile.byteiraq.com + صفحة زبون نموذجية",
- "file": "DiqqaMobile-Update-1.0.3.bcu"
+ "notes": "الدخول من الموبايل: قبول الأرقام العربية واسم المستخدم بحروف كبيرة أو صغيرة",
+ "file": "DiqqaMobile-Update-1.0.4.bcu"
 }
